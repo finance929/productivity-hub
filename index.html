@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#244958">
 <meta name="robots" content="noindex, nofollow">
-<title>Personal Productivity Hub</title>
+<title>Personal Productivity Hub | M4.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -316,8 +316,93 @@ table.tbl td.n{text-align:right;font-weight:600}
   .modal{max-height:94vh;border-radius:18px 18px 0 0}
 }
 .dots{display:none;gap:3px;flex-wrap:wrap}
+/* ---------- M4: tugas dibagikan ---------- */
+.badge.from{background:var(--primary-soft);color:var(--primary)}
+.badge.to{background:color-mix(in srgb,var(--info) 13%,transparent);color:var(--info)}
+.task.is-recv{border-style:dashed;border-left-style:solid}
+.mini.is-recv{border-style:dashed}
+.mini.no-drag{cursor:default}
+.chip.recv{box-shadow:inset 0 0 0 1px currentColor}
+.prog{display:inline-flex;align-items:center;gap:6px}
+.prog .bar{width:60px;height:6px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--info)}
+.share-note{font-size:12.5px}
+/* ---------- M4.2: kolaborasi ---------- */
+.collab{border-top:1px solid var(--border);margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.collab h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.collab-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.collab-row .grow{flex:1;min-width:0}
+.prog-edit{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prog-edit input[type=range]{flex:1;min-width:160px;accent-color:var(--info)}
+.prog-edit b{min-width:44px;text-align:right}
+.act-list{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.act-item{font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--surface2);word-break:break-word}
+.act-item.note{border-left:3px solid var(--primary)}
+.act-item.warn{border-left:3px solid var(--warn)}
+.act-item .who{font-weight:700}
+.act-item .when{color:var(--muted);font-size:11.5px;margin-left:6px}
+.act-item .txt{margin-top:3px;white-space:pre-wrap}
+.act-modal{z-index:70}
+.sent-bar{display:inline-block;width:70px;height:6px;border-radius:9px;background:var(--surface2);overflow:hidden;vertical-align:middle;margin-left:6px}
+.sent-bar i{display:block;height:100%;background:var(--info)}
+/* ---------- M4.3: Link Terkait ---------- */
+.link-item{border:1px solid var(--border);border-radius:9px;padding:7px 10px;margin:6px 0}
+.link-item a{display:inline-flex;align-items:center;gap:7px;overflow-wrap:anywhere;text-decoration:underline;font-weight:600}
+/* ---------- M4.2a: filter cakupan statistik ---------- */
+.scope-bar{display:inline-flex;gap:4px;background:var(--surface2);padding:4px;border-radius:11px;flex-wrap:wrap;max-width:100%}
+.scope-bar button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:var(--muted)}
+.scope-bar button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.scope-bar button .pill{margin-left:6px}
+.scope-info{font-size:12.5px;color:var(--muted);margin:8px 0 16px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--lvl)}
 .dots i.lvl-critical{--lvl:var(--crit)}.dots i.lvl-high{--lvl:var(--high)}.dots i.lvl-medium{--lvl:var(--med)}.dots i.lvl-low{--lvl:var(--low)}
+
+/* M4.2a soft luxury pastel theme: visual changes only */
+:root {
+ --bg:#F3EFEB;--surface:#FCFBF9;--surface2:#E8F0EF;--border:#D9E4E3;
+ --text:#244958;--muted:#607980;--primary:#477D87;--primary-2:#659CA6;
+ --primary-soft:#D9E9E9;--on-primary:#FFFFFF;
+ --danger:#BA5F6A;--warn:#A57C3F;--ok:#438678;--info:#4B8E9B;
+ --crit:#B96D76;--high:#BE8B66;--med:#B5A36E;--low:#64988A;
+ --q1:#C07883;--q2:#6B9FA8;--q3:#C3AC86;--q4:#879DA1;
+ --shadow:0 2px 12px rgba(36,73,88,.055);--shadow-lg:0 18px 44px rgba(27,57,68,.18);
+ --radius:17px;--radius-sm:11px;
+}
+[data-theme="dark"] {
+ --bg:#142A34;--surface:#203B47;--surface2:#2A4A55;--border:#41606A;
+ --text:#EFF5F2;--muted:#B7CFD1;--primary:#A5D0D2;--primary-2:#BCE0DD;
+ --primary-soft:#335865;--on-primary:#18343F;
+ --danger:#F3A2A7;--warn:#E0BC82;--ok:#A6D9BF;--info:#A5D0D2;
+ --crit:#E7A4AE;--high:#E0B08C;--med:#D8C594;--low:#9DCDB5;
+ --q1:#E7A4AE;--q2:#A5D0D2;--q3:#D8C594;--q4:#B7CFD1;
+ --shadow:0 2px 12px rgba(0,0,0,.13);--shadow-lg:0 18px 44px rgba(0,0,0,.3);
+}
+.sidebar{background:#244958;border-right-color:#244958;color:#F3EFEB}
+.sidebar .brand{color:#FFFDF8}
+.sidebar .brand-logo{background:linear-gradient(135deg,#72A6B0,#C3AC86);color:#203F4B}
+.sidebar .nav-label{color:#B8CDD0}
+.sidebar .nav-item{color:#D7E4E4}
+.sidebar .nav-item:hover{background:#355B69;color:#fff}
+.sidebar .nav-item.active{background:#D9E9E9;color:#244958}
+.sidebar .nav-item .count{background:#446B77;color:#EAF5F4}
+.sidebar .nav-item.active .count{background:#477D87;color:white}
+.sidebar .side-foot{border-top-color:#416775}
+.sidebar .user-chip .em{color:#FFFDF8}
+.sidebar .user-chip .small{color:#B8CDD0}
+.sidebar .avatar{background:#D9E9E9;color:#244958}
+.sidebar .icon-btn{color:#DBE8E7}
+.sidebar .icon-btn:hover{background:#355B69;color:#fff}
+.brand-logo{background:linear-gradient(135deg,#72A6B0,#C3AC86)}
+.hero{background:linear-gradient(125deg,#244958 0%,#427885 70%,#72A6B0 100%)}
+.progress{background:linear-gradient(90deg,#72A6B0,#C3AC86)}
+.card,.task,.quad,.kcol{box-shadow:var(--shadow)}
+.btn-primary{background:#477D87;border-color:#477D87;color:white}
+.btn-primary:hover{background:#356A74;border-color:#356A74}
+[data-theme="dark"] .sidebar{background:#10252F;border-right-color:#294956}
+[data-theme="dark"] .sidebar .nav-item.active{background:#A5D0D2;color:#18343F}
+[data-theme="dark"] .hero{background:linear-gradient(125deg,#183844,#2D6370)}
+[data-theme="dark"] .btn-primary{background:#A5D0D2;border-color:#A5D0D2;color:#18343F}
+[data-theme="dark"] .btn-primary:hover{background:#C0E1DE;border-color:#C0E1DE}
 </style>
 </head>
 <body>
@@ -433,6 +518,7 @@ table.tbl td.n{text-align:right;font-weight:600}
         <div class="field range-wrap"><div class="rl"><span>Dampak bisnis</span><b id="vImpact">3</b></div><input type="range" id="fImpact" min="1" max="5" value="3"><div class="hint">1 kecil · 5 sangat besar</div></div>
       </div>
       <div id="scorePreview"></div>
+      <div id="collabBox"></div>
     </div>
     <div class="modal-f">
       <button type="button" class="btn btn-ghost" data-action="delete-from-modal" id="modalDelete" style="margin-right:auto;color:var(--danger)"><span data-icon="trash"></span>Hapus</button>
@@ -449,6 +535,22 @@ table.tbl td.n{text-align:right;font-weight:600}
     <div class="modal-b"><p id="cfText" style="margin:0;word-break:break-word"></p></div>
     <div class="modal-f"><button class="btn" id="cfNo">Batal</button><button class="btn btn-danger" id="cfYes">Ya, lanjutkan</button></div>
   </div>
+</div>
+
+<!-- ================= M4.2: DIALOG AKSI BERBAGI ================= -->
+<div id="actModal" class="modal-bg act-modal hidden" role="dialog" aria-modal="true" aria-labelledby="actTitle">
+  <form class="modal sm" id="actForm" novalidate>
+    <div class="modal-h"><h3 id="actTitle">Aksi</h3><button type="button" class="icon-btn" data-action="act-cancel" aria-label="Tutup" data-icon="x"></button></div>
+    <div class="modal-b">
+      <div id="actMsg"></div>
+      <p id="actText" style="margin-top:0;word-break:break-word"></p>
+      <div class="field" id="actEmailWrap"><label class="lbl" for="actEmail">Email pengguna terdaftar</label>
+        <input class="input" type="email" id="actEmail" autocomplete="off" maxlength="254" placeholder="nama@perusahaan.com"></div>
+      <div class="field" id="actNoteWrap"><label class="lbl" for="actNote" id="actNoteLbl">Catatan (opsional)</label>
+        <textarea class="input" id="actNote" maxlength="2000"></textarea></div>
+    </div>
+    <div class="modal-f"><button type="button" class="btn" data-action="act-cancel">Batal</button><button type="submit" class="btn btn-primary" id="actOk">OK</button></div>
+  </form>
 </div>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -501,8 +603,13 @@ const VIEWS = [
   ['calendar','Kalender','calendar'],
   ['completed','Selesai','completed'],
   ['analytics','Analitik','analytics'],
+  ['mine','Tugas Saya','user'],
+  ['received','Ditugaskan ke Saya','inbox'],
+  ['sent','Saya Tugaskan','send'],
   ['backup','Cadangan & Pengaturan','backup']
 ];
+/* Label kelompok menu (berdasarkan kunci tampilan, bukan urutan) */
+const NAV_GROUPS = { dashboard: 'Menu', mine: 'Berbagi Tugas', backup: 'Lainnya' };
 
 /* ------------------------- Icons ------------------------- */
 const ICONS = {
@@ -533,6 +640,11 @@ const ICONS = {
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.4 1.4 2.8 2.5 2.8z"/>',
   target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+  send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   repeat:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'
 };
 function svg(name, size = 18) {
@@ -541,10 +653,15 @@ function svg(name, size = 18) {
 
 /* ------------------------- State ------------------------- */
 let sb = null, user = null, tasks = [], view = 'dashboard';
+/* M4: tasks    = HANYA tugas milik sendiri (pribadi + yang saya bagikan) — dipakai Dashboard,
+                  Analitik, ekspor/impor, hapus massal, seperti sebelumnya.
+       received = tugas yang dibagikan orang lain KEPADA saya (hanya-baca, status lewat RPC).
+       assignees = { task_id: user_id penerima }, names = { user_id: nama tampilan } */
+let received = [], assignees = {}, names = {}, profileEnsured = false, warnedForeign = false;
 let loadedOnce = false, lastSync = null, loadingNow = false, recoveryMode = false, appUid = null;
 let editingId = null, pendingImport = null;
 const now0 = new Date();
-const ui = { search:'', cat:'', status:'active', level:'', overdue:false, sort:'priority',
+const ui = { search:'', cat:'', status:'active', level:'', overdue:false, sort:'priority', src:'all', scope:'work',
   csearch:'', calY: now0.getFullYear(), calM: now0.getMonth(), calSel: null };
 
 /* ------------------------- Helpers ------------------------- */
@@ -578,7 +695,43 @@ const isActive = t => !isDone(t);
 const recOf = t => [RECUR.DAILY, RECUR.WEEKLY, RECUR.MONTHLY].includes(t.recurrence) ? t.recurrence : RECUR.NONE;
 const isRecurring = t => recOf(t) !== RECUR.NONE;
 const isOverdue = t => isActive(t) && t.due_date && daysUntil(t.due_date) < 0;
-const byId = id => tasks.find(t => String(t.id) === String(id));
+const byId = id => tasks.find(t => String(t.id) === String(id)) || received.find(t => String(t.id) === String(id));
+/* ---- M4: sharing ---- */
+const isRecv = t => !!t && t._recv === true;                       // tugas yang diterima dari orang lain
+const isShared = t => !!t && t.visibility === 'shared';            // tugas Dibagikan (milik saya atau diterima)
+const isArchived = t => !!t && !!t.archived_at;
+const nameOf = uid => (uid && names[uid]) || (uid && user && uid === user.id ? 'Saya' : 'Pengguna lain');
+const senderName = t => nameOf(t.user_id);
+const recipientId = t => assignees[String(t.id)] || null;
+const recipientName = t => recipientId(t) ? nameOf(recipientId(t)) : '—';
+const progOf = t => clamp(Number(t.progress_percent) || 0, 0, 100);
+/* Tugas untuk tampilan gabungan (Semua Tugas, Kalender, Kanban, Matriks) */
+const viewTasks = () => tasks.concat(received);
+/* ---- M4.2a: SATU sumber data untuk seluruh Dashboard & Analitik ----
+   work     = tugas yang dikerjakan akun ini (default)
+   all      = milik sendiri + diterima (viewTasks)
+   own      = milik sendiri (termasuk yang saya bagikan ke orang lain — saya pemiliknya)
+   received = yang dibagikan kepada saya (tanggung jawab kerja saya)
+   Semua data berasal dari loadTasks() (RLS M3.1); tugas yang dicabut/dialihkan sudah tidak ada
+   di `received` setelah sinkronisasi. Duplikat (ID sama) dibuang agar tidak terhitung dua kali. */
+const SCOPES = { work: 'Saya Kerjakan', all: 'Semua Tugas', own: 'Milik Saya', received: 'Diterima', delegated: 'Saya Delegasikan' };
+function statTasks(scope = ui.scope) {
+  const src = scope === 'work' ? tasks.filter(t => !isShared(t)).concat(received) : scope === 'own' ? tasks : scope === 'received' ? received : scope === 'delegated' ? tasks.filter(isShared) : viewTasks();
+  const seen = new Set();
+  return src.filter(t => { const k = String(t.id); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+function scopeBar() {
+  const n = k => statTasks(k).length;
+  const info = ui.scope === 'work' ? `Mengukur ${n('work')} pekerjaan Anda: tugas pribadi yang tidak didelegasikan + tugas yang diterima dari orang lain.`
+    : ui.scope === 'all' ? `Menghitung ${n('all')} tugas yang dapat diakses: ${n('own')} milik Anda + ${n('received')} diterima.`
+    : ui.scope === 'own' ? `Menghitung ${n('own')} tugas yang Anda buat, termasuk tugas yang didelegasikan.`
+    : ui.scope === 'delegated' ? `Menghitung ${n('delegated')} tugas yang sedang Anda delegasikan.`
+    : `Menghitung ${n('received')} tugas yang ditugaskan kepada Anda.`;
+  return `<div class="scope-bar" role="group" aria-label="Cakupan statistik">${Object.entries(SCOPES).map(([k, l]) =>
+    `<button type="button" class="${ui.scope === k ? 'active' : ''}" data-action="scope" data-value="${k}" aria-pressed="${ui.scope === k}">${l}<span class="pill">${n(k)}</span></button>`).join('')}</div>
+    <p class="scope-info">${esc(info)}</p>`;
+}
+const scopeEmpty = () => ui.scope === 'received' ? 'Belum ada tugas yang ditugaskan kepada Anda.' : ui.scope === 'own' ? 'Belum ada tugas milik Anda.' : ui.scope === 'delegated' ? 'Belum ada tugas yang Anda delegasikan.' : ui.scope === 'work' ? 'Belum ada pekerjaan Anda.' : 'Belum ada tugas.';
 const lvl15 = v => clamp(Math.round(Number(v) || 3), 1, 5);
 function weekRange() { const t = parseD(todayStr()); const dow = (t.getDay() + 6) % 7; const s = new Date(t); s.setDate(t.getDate() - dow); const e = new Date(s); e.setDate(s.getDate() + 6); return [fmtD(s), fmtD(e)]; }
 function dueLabel(t) {
@@ -630,7 +783,7 @@ function cmpPriority(a, b) {
   if (da !== db) return da < db ? -1 : 1;
   return (Number(a.estimated_minutes) || 9999) - (Number(b.estimated_minutes) || 9999);
 }
-function recommended(n = 5) { return tasks.filter(isActive).sort(cmpPriority).slice(0, n); }
+function recommended(n = 5, list = tasks) { return list.filter(isActive).sort(cmpPriority).slice(0, n); }
 function reasonText(t) {
   const s = scoreOf(t); const bits = [];
   if (isOverdue(t)) bits.push('sudah melewati tenggat');
@@ -680,7 +833,7 @@ function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('pph_theme', t); } catch {}
   const b = $('#themeBtn'); if (b) b.innerHTML = svg(t === 'dark' ? 'sun' : 'moon');
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0a0e18' : '#4f46e5';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#152B34' : '#244958';
 }
 function fillIcons(root = document) {
   root.querySelectorAll('[data-icon]').forEach(el => {
@@ -753,7 +906,7 @@ async function startSupabase(cfg) {
 }
 function handleAuthEvent(event, session) {
   if (event === 'PASSWORD_RECOVERY') { recoveryMode = true; user = session?.user || null; show('auth'); authTab('recovery'); return; }
-  if (event === 'SIGNED_OUT') { user = null; appUid = null; tasks = []; loadedOnce = false; show('auth'); authTab('login'); return; }
+  if (event === 'SIGNED_OUT') { user = null; appUid = null; tasks = []; received = []; assignees = {}; names = {}; profileEnsured = false; warnedForeign = false; loadedOnce = false; show('auth'); authTab('login'); return; }
   if (session?.user && !recoveryMode) { user = session.user; if (appUid !== user.id) enterApp(); }
 }
 function enterApp() {
@@ -854,15 +1007,42 @@ async function loadTasks(silent = false) {
   if (!user || !sb || loadingNow) return false;
   loadingNow = true; setSync('loading'); if (!silent) busy(true);
   try {
-    const all = []; const size = 1000;
-    for (let from = 0; from < 50000; from += size) {
-      const { data, error } = await sb.from('tasks').select('*').eq('user_id', user.id)
-        .order('created_at', { ascending: false }).range(from, from + size - 1);
-      if (error) throw error;
-      all.push(...(data || []));
-      if (!data || data.length < size) break;
+    const uid = user.id;
+    if (!profileEnsured) {   // profil (nama tampilan) milik sendiri; gagal = tidak fatal
+      try { const { error } = await sb.rpc('ensure_my_profile'); if (!error) profileEnsured = true; } catch {}
     }
-    tasks = all; loadedOnce = true; lastSync = new Date(); setSync('ok'); render();
+    // M4: TANPA filter user_id — RLS M3.1 yang menentukan baris yang terlihat:
+    //     tugas pribadi saya + tugas yang saya bagikan + tugas yang dibagikan kepada saya.
+    const all = await fetchAll(() => sb.from('tasks').select('*').order('created_at', { ascending: false }));
+    // Penerima tugas Dibagikan (RLS: hanya tugas yang boleh saya lihat)
+    let asg = {}, asgOk = true;
+    try {
+      const rows = await fetchAll(() => sb.from('task_assignees').select('task_id,user_id').order('task_id', { ascending: true }));
+      rows.forEach(r => { asg[String(r.task_id)] = r.user_id; });
+    } catch (e) { asgOk = false; console.warn('Gagal memuat penerima tugas:', e); }
+    const own = [], recv = []; let foreign = 0;
+    for (const t of all) {
+      if (t.user_id === uid) { own.push(t); continue; }
+      // Pertahanan lapis kedua: tugas orang lain HANYA ditampilkan jika Dibagikan & penerimanya saya
+      if (t.visibility === 'shared' && asgOk && asg[String(t.id)] === uid) { t._recv = true; recv.push(t); continue; }
+      foreign++;
+    }
+    if (foreign) {
+      console.warn(`[M4] ${foreign} baris milik pengguna lain diabaikan (bukan tugas yang dibagikan kepada Anda).`);
+      if (!warnedForeign) { warnedForeign = true; toast(`Peringatan: ${foreign} data tak terduga tidak ditampilkan. Jalankan "Tes koneksi" di menu Cadangan.`, 'error'); }
+    }
+    // Nama tampilan (RLS: diri sendiri + orang yang terlibat di tugas yang sama)
+    const nm = {};
+    try {
+      const ids = [...new Set([uid, ...recv.map(t => t.user_id), ...Object.values(asg)].filter(Boolean))];
+      for (let i = 0; i < ids.length; i += 200) {
+        const { data, error } = await sb.from('profiles').select('user_id,display_name').in('user_id', ids.slice(i, i + 200));
+        if (error) throw error;
+        (data || []).forEach(p => { if (p.display_name) nm[p.user_id] = p.display_name; });
+      }
+    } catch (e) { console.warn('Gagal memuat nama pengguna:', e); }
+    tasks = own; received = recv; assignees = asg; names = nm;
+    loadedOnce = true; lastSync = new Date(); setSync('ok'); render();
     return true;
   } catch (e) {
     setSync('error');
@@ -870,6 +1050,32 @@ async function loadTasks(silent = false) {
     toast('Gagal memuat tugas: ' + dbErr(e), 'error');
     return false;
   } finally { loadingNow = false; if (!silent) busy(false); }
+}
+/* Ambil semua baris (per 1000) dari query yang dibuat ulang setiap halaman */
+async function fetchAll(makeQuery) {
+  const all = []; const size = 1000;
+  for (let from = 0; from < 50000; from += size) {
+    const { data, error } = await makeQuery().range(from, from + size - 1);
+    if (error) throw error;
+    all.push(...(data || []));
+    if (!data || data.length < size) break;
+  }
+  return all;
+}
+/* M4: penerima mengubah status/progres HANYA lewat RPC M3.1:
+   update_task_progress(p_task_id text, p_status text, p_progress integer, p_note text) */
+async function rpcProgress(id, { status = null, progress = null, note = null } = {}, msg = null) {
+  busy(true);
+  try {
+    const { error } = await sb.rpc('update_task_progress', { p_task_id: String(id), p_status: status, p_progress: progress, p_note: note });
+    if (error) throw error;
+    if (msg) toast(msg);
+    return true;
+  } catch (e) {
+    if (e?.code === '42501') toast('Anda tidak lagi memiliki akses untuk mengubah tugas ini (mungkin sudah dialihkan, dicabut, atau diarsipkan pemiliknya).', 'error');
+    else toast('Gagal memperbarui status: ' + dbErr(e), 'error');
+    return false;
+  } finally { busy(false); await loadTasks(true); }
 }
 function dbErr(e) {
   const m = e?.message || String(e);
@@ -881,6 +1087,7 @@ function dbErr(e) {
   return m;
 }
 async function updateTask(id, patch, { msg = null, reload = true } = {}) {
+  if (isRecv(byId(id))) { toast('Tugas ini milik pengguna lain. Anda hanya dapat mengubah statusnya.', 'error'); return false; }
   busy(true);
   try {
     const { data, error } = await sb.from('tasks').update({ ...patch, updated_at: new Date().toISOString() })
@@ -902,7 +1109,10 @@ async function insertTasks(rows) {
 }
 async function deleteTask(id) {
   const t = byId(id); if (!t) return;
-  const ok = await confirmDialog(`Hapus tugas "${t.title}"? Tindakan ini tidak dapat dibatalkan.`, { title: 'Hapus tugas', yes: 'Hapus' });
+  if (isRecv(t)) { toast('Tugas ini milik pengguna lain dan tidak dapat Anda hapus.', 'error'); return false; }
+  const ok = await confirmDialog(isShared(t)
+    ? `Tugas "${t.title}" sedang dibagikan kepada ${recipientName(t)}. Menghapusnya juga menghapus seluruh riwayat & catatan, dan penerima kehilangan akses. Tindakan ini tidak dapat dibatalkan.`
+    : `Hapus tugas "${t.title}"? Tindakan ini tidak dapat dibatalkan.`, { title: 'Hapus tugas', yes: 'Hapus' });
   if (!ok) return false;
   busy(true);
   try {
@@ -935,10 +1145,12 @@ async function createNextOccurrence(t) {
 }
 async function completeTask(id) {
   const t = byId(id); if (!t || isDone(t)) return;
+  if (isRecv(t)) return rpcProgress(id, { status: ST.DONE }, 'Tugas selesai ✓ · pemilik dapat melihat pembaruan ini');
   const ok = await updateTask(id, { status: ST.DONE, completed_at: new Date().toISOString() }, { reload: false });
   if (!ok) { await loadTasks(true); return; }
   let msg = 'Tugas selesai ✓';
-  if (isRecurring(t)) {
+  if (isRecurring(t) && isShared(t)) msg += ' · jadwal berikutnya dibuat otomatis oleh sistem';
+  else if (isRecurring(t)) {
     busy(true);
     try {
       const r = await createNextOccurrence(t);
@@ -950,17 +1162,22 @@ async function completeTask(id) {
   await loadTasks(true);
 }
 async function reopenTask(id, status = ST.TODO) {
-  await updateTask(id, { status, completed_at: null }, { msg: 'Tugas dibuka kembali' });
+  // Kembali ke "Belum Mulai" → progres 0 (RPC M3.1 tidak mereset progres saat dibuka kembali)
+  const t = byId(id), resetProg = status === ST.TODO && progOf(t) > 0;
+  if (isRecv(t)) return rpcProgress(id, { status, progress: resetProg ? 0 : null }, 'Tugas dibuka kembali');
+  await updateTask(id, { status, completed_at: null, ...(isShared(t) && resetProg ? { progress_percent: 0 } : {}) }, { msg: 'Tugas dibuka kembali' });
 }
 async function toggleDone(id) { const t = byId(id); if (!t) return; isDone(t) ? reopenTask(id) : completeTask(id); }
 async function setStatus(id, status) {
   const t = byId(id); if (!t || st(t) === status) return;
   if (status === ST.DONE) return completeTask(id);
   if (isDone(t)) return reopenTask(id, status);
+  if (isRecv(t)) return rpcProgress(id, { status, progress: status === ST.TODO && progOf(t) > 0 ? 0 : null }, `Status: ${STATUS_LABEL[status]}`);
   return updateTask(id, { status }, { msg: `Status: ${STATUS_LABEL[status]}` });
 }
 async function moveQuadrant(id, q) {
   const t = byId(id); if (!t) return; q = Number(q);
+  if (isRecv(t)) { toast('Prioritas tugas yang diterima hanya dapat diubah oleh pemiliknya.', 'error'); render(); return; }
   if (quadOf(t) === q) return;
   const wantImp = q === 1 || q === 2, wantUrg = q === 1 || q === 3;
   let imp = lvl15(t.importance), urg = lvl15(t.urgency);
@@ -972,9 +1189,16 @@ async function moveQuadrant(id, q) {
 /* ------------------------- Task modal ------------------------- */
 function openTaskModal(t = null, preset = {}) {
   editingId = t ? t.id : null;
-  $('#taskModalTitle').textContent = t ? 'Edit Tugas' : 'Tugas Baru';
-  $('#modalDelete').classList.toggle('hidden', !t);
-  $('#taskFormMsg').innerHTML = '';
+  const ro = isRecv(t);   // tugas diterima: semua isian dikunci kecuali Status (disimpan lewat RPC)
+  $('#taskModalTitle').textContent = ro ? 'Detail Tugas' : t ? 'Edit Tugas' : 'Tugas Baru';
+  $('#modalDelete').classList.toggle('hidden', !t || ro);
+  ['fTitle', 'fDesc', 'fCat', 'fDue', 'fEst', 'fRec', 'fImp', 'fUrg', 'fImpact'].forEach(f => { $('#' + f).disabled = ro; });
+  $('#fStatus').disabled = ro && isArchived(t);
+  $('#taskSaveBtn').textContent = ro ? 'Simpan Status' : 'Simpan';
+  $('#taskSaveBtn').classList.toggle('hidden', ro && isArchived(t));
+  $('#taskFormMsg').innerHTML = ro
+    ? `<div class="msg info share-note">Tugas dari <b>${esc(senderName(t))}</b>. Anda dapat mengubah <b>status &amp; progres</b> dan menulis catatan; isi tugas hanya dapat diubah pemiliknya.${isArchived(t) ? ' Tugas ini sedang diarsipkan pemiliknya (hanya-baca).' : ''}</div>`
+    : (t && isShared(t)) ? `<div class="msg info share-note">Dibagikan kepada <b>${esc(recipientName(t))}</b> · progres ${progOf(t)}%.</div>` : '';
   $('#catList').innerHTML = allCategories().map(c => `<option value="${esc(c)}">`).join('');
   const v = t || {};
   $('#fTitle').value = v.title || '';
@@ -988,10 +1212,11 @@ function openTaskModal(t = null, preset = {}) {
   $('#fUrg').value = t ? lvl15(v.urgency) : (preset.urgency || 3);
   $('#fImpact').value = t ? lvl15(v.impact) : 3;
   updatePreview();
+  renderCollab(t);
   $('#taskModal').classList.remove('hidden');
   setTimeout(() => $('#fTitle').focus(), 50);
 }
-function closeTaskModal() { $('#taskModal').classList.add('hidden'); editingId = null; }
+function closeTaskModal() { linkSeq++; $('#taskModal').classList.add('hidden'); editingId = null; $('#taskSaveBtn').classList.remove('hidden'); $('#collabBox').innerHTML = ''; actSeq++; }
 function formValues() {
   return {
     title: $('#fTitle').value.trim(), description: $('#fDesc').value.trim(), category: $('#fCat').value.trim(),
@@ -1006,6 +1231,12 @@ function updatePreview() {
 }
 async function saveTaskForm(e) {
   e.preventDefault();
+  if (editingId && isRecv(byId(editingId))) {   // tugas diterima: hanya status, lewat RPC
+    const id = editingId, t = byId(id), stNew = $('#fStatus').value;
+    closeTaskModal();
+    if (t && st(t) !== stNew) await setStatus(id, stNew); else toast('Tidak ada perubahan status');
+    return;
+  }
   const f = formValues(); const msgEl = $('#taskFormMsg');
   const err = m => { msgEl.innerHTML = `<div class="msg error">${esc(m)}</div>`; };
   if (!f.title) return err('Judul tugas wajib diisi.');
@@ -1030,7 +1261,8 @@ async function saveTaskForm(e) {
       const ok = await updateTask(id, row, { reload: false });
       if (!ok) return;
       closeTaskModal();
-      if (!wasDone && willDone && f.recurrence !== RECUR.NONE) {
+      if (!wasDone && willDone && f.recurrence !== RECUR.NONE && isShared(t)) toast('Disimpan · jadwal berikutnya dibuat otomatis oleh sistem');
+      else if (!wasDone && willDone && f.recurrence !== RECUR.NONE) {
         try { const r = await createNextOccurrence({ ...t, ...row }); toast(r.result === 'created' ? `Disimpan · jadwal berikutnya: ${fmtDate(r.next)}` : 'Disimpan · jadwal berikutnya sudah ada'); }
         catch (e2) { toast('Disimpan, tetapi gagal membuat jadwal berikutnya: ' + dbErr(e2), 'error'); }
       } else toast('Perubahan disimpan');
@@ -1046,16 +1278,311 @@ async function saveTaskForm(e) {
   finally { btn.disabled = false; btn.textContent = 'Simpan'; }
 }
 
+/* ------------------------- M4.3: link terkait per tugas ------------------------- */
+let linkSeq = 0;
+function safeLink(raw) {
+  try { const u = new URL(String(raw || '').trim()); return ['https:', 'http:'].includes(u.protocol) && !!u.hostname ? u.href : null; }
+  catch { return null; }
+}
+async function loadTaskLinks(taskId) {
+  const seq = ++linkSeq;
+  const target = $('#taskLinksList'); if (!target) return;
+  target.textContent = 'Memuat link…';
+  const { data, error } = await sb.from('task_links').select('id,label,url,slot,created_at').eq('task_id',String(taskId)).order('created_at',{ascending:true}).limit(10);
+  if (seq !== linkSeq || String(editingId) !== String(taskId) || !$('#taskLinksList')) return;
+  if (error) {
+    $('#taskLinksList').innerHTML = '<div class="msg info">Fitur Link Terkait belum aktif. Administrator perlu menjalankan migrasi SQL M4.3 terlebih dahulu.</div>';
+    $('#linkForm')?.classList.add('hidden'); return;
+  }
+  const rows = data || []; const own = !!byId(taskId) && !isRecv(byId(taskId));
+  $('#taskLinksList').innerHTML = rows.length ? rows.map(r => {
+    const href = safeLink(r.url);
+    return `<div class="collab-row link-item"><div class="grow">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${svg('share',12)} ${esc(r.label)}</a>` : `<span>${esc(r.label)} (URL tidak valid)</span>`}</div>${own ? `<button class="btn btn-sm" type="button" data-action="delete-link" data-id="${esc(taskId)}" data-link-id="${esc(r.id)}" aria-label="Hapus tautan ${esc(r.label)}">Hapus</button>` : ''}</div>`;
+  }).join('') : '<div class="muted small">Belum ada link terkait.</div>';
+  if ($('#linkForm')) $('#linkForm').classList.toggle('hidden', !own || rows.length >= 5);
+  if ($('#linkLimit')) $('#linkLimit').textContent = `${rows.length}/5 link`;
+}
+async function addTaskLink(taskId) {
+  const t = byId(taskId); if (!t || isRecv(t)) return toast('Hanya pemilik yang dapat menambah link.', 'error');
+  const label = ($('#linkLabel')?.value || '').trim();
+  const url = safeLink($('#linkUrl')?.value || '');
+  if (!label || label.length > 100) return toast('Nama link harus 1–100 karakter.', 'error');
+  if (!url || url.length > 2000) return toast('Link harus URL http/https yang valid.', 'error');
+  const btn = $('#linkAddBtn'); if (btn) btn.disabled = true;
+  try {
+    const { data: existing, error: countErr } = await sb.from('task_links').select('slot').eq('task_id',String(taskId));
+    if (countErr) throw countErr;
+    const used = new Set((existing||[]).map(r=>Number(r.slot)));
+    const slot = [1,2,3,4,5].find(n=>!used.has(n));
+    if (!slot) return toast('Maksimal 5 link per tugas.', 'error');
+    const {error} = await sb.from('task_links').insert({task_id:String(taskId),label,url,slot});
+    if (error) throw error;
+    $('#linkLabel').value = ''; $('#linkUrl').value = ''; toast('Link disimpan'); await loadTaskLinks(taskId);
+  } catch(e) {toast('Gagal menyimpan link: '+dbErr(e),'error');}
+  finally {if ($('#linkAddBtn')) $('#linkAddBtn').disabled = false;}
+}
+async function deleteTaskLink(taskId, linkId) {
+  const t = byId(taskId); if (!t || isRecv(t)) return;
+  const ok = await confirmDialog('Hapus link terkait dari tugas ini?',{title:'Hapus Link',yes:'Hapus'});
+  if (!ok) return;
+  const {error} = await sb.from('task_links').delete().eq('id',linkId).eq('task_id',String(taskId));
+  if (error) return toast('Gagal menghapus link: '+dbErr(error),'error');
+  toast('Link dihapus'); await loadTaskLinks(taskId);
+}
+
+/* ------------------------- M4.2: berbagi & kolaborasi -------------------------
+   Semua aksi memakai RPC M3.1 (031-sharing.sql) dengan nama parameter PERSIS:
+     share_task(p_task_id text, p_email text, p_note text)          → jsonb {task_id, recipient_id, recipient_name}
+     revoke_share(p_task_id text, p_reason text)                    → void
+     decline_task(p_task_id text, p_reason text)                    → void
+     handover_task(p_task_id text, p_email text, p_note text)       → jsonb {task_id, recipient_id, recipient_name}
+     update_task_progress(p_task_id text, p_status text, p_progress integer, p_note text) → void
+     add_task_note(p_task_id text, p_text text)                     → void
+   Pemeriksaan izin di sini hanya untuk tampilan; RLS & RPC di database tetap pengaman utama. */
+let actSeq = 0;                       // menandai isi modal yang sudah usang saat riwayat dimuat
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const canShare = t => !!t && !isRecv(t) && !isShared(t) && !isArchived(t) && t.visibility === 'private';
+const canRevoke = t => !!t && !isRecv(t) && isShared(t);
+const canDecline = t => isRecv(t);
+const canHandover = t => !!t && isShared(t) && !isArchived(t);          // pemilik ATAU penerima saat ini
+const canProgress = t => !!t && !(isRecv(t) && isArchived(t));
+function sessionExpiredErr() { const e = new Error('Sesi login berakhir. Silakan keluar lalu masuk kembali.'); e.code = 'SESSION'; return e; }
+async function ensureSession() {
+  const { data, error } = await sb.auth.getSession();
+  if (error || !data?.session?.access_token) throw sessionExpiredErr();
+  if (data.session.expires_at && data.session.expires_at * 1000 < Date.now()) {
+    const { data: r, error: re } = await sb.auth.refreshSession();
+    if (re || !r?.session) throw sessionExpiredErr();
+  }
+}
+/* Pesan galat RPC: pesan dari SQL M3.1 sudah berbahasa Indonesia & sengaja umum */
+function rpcErr(e) {
+  const m = e?.message || String(e), c = e?.code || '';
+  if (c === 'SESSION' || (/jwt|token/i.test(m) && /expired|invalid/i.test(m)) || c === 'PGRST301') return 'Sesi login berakhir. Silakan keluar lalu masuk kembali.';
+  if (c === 'PGRST202' || /could not find the function/i.test(m)) return 'Fungsi berbagi belum tersedia di database (M3.1 belum aktif?). Hubungi admin.';
+  if (['42501', '22023', 'P0002', '23505', '23514', '23503'].includes(c) && m) return m;
+  return dbErr(e);
+}
+async function callRpc(name, args) {
+  await ensureSession();
+  const { data, error } = await sb.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+/* Dialog aksi: menjalankan run() di dalam dialog; galat tampil tanpa menutup dialog */
+function actionDialog({ title, text = '', email = false, note = null, noteRequired = false, ok = 'OK', danger = false, run }) {
+  return new Promise(resolve => {
+    const m = $('#actModal'), f = $('#actForm'), okBtn = $('#actOk');
+    $('#actTitle').textContent = title; $('#actText').textContent = text; $('#actMsg').innerHTML = '';
+    $('#actEmailWrap').classList.toggle('hidden', !email); $('#actEmail').value = '';
+    $('#actNoteWrap').classList.toggle('hidden', !note); $('#actNote').value = ''; $('#actNoteLbl').textContent = note || '';
+    okBtn.textContent = ok; okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary'); okBtn.disabled = false;
+    m.classList.remove('hidden'); setTimeout(() => (email ? $('#actEmail') : note ? $('#actNote') : okBtn).focus(), 50);
+    let running = false;
+    const finish = v => { m.classList.add('hidden'); f.onsubmit = null; m.onclick = null; resolve(v); };
+    m.onclick = e => { if (!running && (e.target === m || e.target.closest('[data-action="act-cancel"]'))) finish(null); };
+    f.onsubmit = async e => {
+      e.preventDefault(); if (running) return;                       // cegah klik ganda
+      const em = $('#actEmail').value.trim().toLowerCase(), nt = $('#actNote').value.trim();
+      const err = msg => { $('#actMsg').innerHTML = `<div class="msg error">${esc(msg)}</div>`; };
+      if (email && !EMAIL_RE.test(em)) return err('Masukkan alamat email yang valid.');
+      if (email && user?.email && em === user.email.toLowerCase()) return err('Tidak bisa menggunakan email Anda sendiri.');
+      if (noteRequired && !nt) return err('Isian ini wajib diisi.');
+      running = true; okBtn.disabled = true; const old = okBtn.textContent; okBtn.textContent = 'Memproses…'; busy(true);
+      try { const r = await run({ email: em, note: nt || null }); finish(r ?? true); }
+      catch (ex) { err(rpcErr(ex)); if (ex?.code === '42501') { await loadTasks(true); } }
+      finally { running = false; okBtn.disabled = false; okBtn.textContent = old; busy(false); }
+    };
+  });
+}
+function closeActModal() { const m = $('#actModal'); if (!m.classList.contains('hidden')) m.onclick?.({ target: m }); }
+/* Setelah aksi: muat ulang data; perbarui isi modal jika tugas masih boleh dilihat, jika tidak tutup modal */
+async function afterShareAction(id, { keepOpen = true } = {}) {
+  await loadTasks(true);
+  if ($('#taskModal').classList.contains('hidden') || String(editingId) !== String(id)) return;
+  const t = byId(id);
+  if (!t || !keepOpen) { closeTaskModal(); return; }
+  // Sifat tugas (pribadi/dibagikan/diterima) bisa berubah → buka ulang agar mode edit/hanya-baca tepat.
+  // Isian form yang belum disimpan dipertahankan untuk pemilik.
+  const keep = isRecv(t) ? null : formValues();
+  openTaskModal(t);
+  if (keep) { $('#fTitle').value = keep.title; $('#fDesc').value = keep.description; $('#fCat').value = keep.category; $('#fDue').value = keep.due_date;
+    $('#fEst').value = keep.estimated_minutes; $('#fRec').value = keep.recurrence; $('#fImp').value = keep.importance; $('#fUrg').value = keep.urgency; $('#fImpact').value = keep.impact; updatePreview(); }
+}
+async function shareTask(id) {
+  const t = byId(id); if (!canShare(t)) return toast('Tugas ini tidak dapat dibagikan.', 'error');
+  const r = await actionDialog({ title: 'Bagikan tugas', text: `Bagikan "${t.title}" kepada satu pengguna terdaftar. Penerima dapat melihat tugas, mengubah status & progres, menulis catatan, menolak, atau mengalihkannya. Anda tetap pemiliknya.`,
+    email: true, note: 'Pesan untuk penerima (opsional)', ok: 'Bagikan',
+    run: ({ email, note }) => callRpc('share_task', { p_task_id: String(id), p_email: email, p_note: note }) });
+  if (!r) return;
+  toast(`Tugas dibagikan kepada ${r.recipient_name || 'penerima'}`);
+  await afterShareAction(id);
+}
+async function revokeShare(id) {
+  const t = byId(id); if (!canRevoke(t)) return toast('Hanya pemilik yang dapat mencabut pembagian.', 'error');
+  const r = await actionDialog({ title: 'Cabut pembagian', text: `Cabut pembagian "${t.title}" dari ${recipientName(t)}? Tugas kembali menjadi pribadi dan ${recipientName(t)} langsung kehilangan akses. Riwayat & catatan tetap tersimpan untuk Anda.`,
+    note: 'Alasan (opsional)', ok: 'Cabut', danger: true,
+    run: ({ note }) => callRpc('revoke_share', { p_task_id: String(id), p_reason: note }) });
+  if (!r) return;
+  toast('Pembagian dicabut — tugas kembali pribadi');
+  await afterShareAction(id);
+}
+async function declineTask(id) {
+  const t = byId(id); if (!canDecline(t)) return toast('Hanya penerima yang dapat menolak tugas.', 'error');
+  const r = await actionDialog({ title: 'Tolak tugas', text: `Tolak tugas "${t.title}" dari ${senderName(t)}? Tugas akan kembali kepada pemiliknya dan Anda tidak dapat melihatnya lagi.`,
+    note: 'Alasan (opsional, terlihat oleh pemilik)', ok: 'Tolak tugas', danger: true,
+    run: ({ note }) => callRpc('decline_task', { p_task_id: String(id), p_reason: note }) });
+  if (!r) return;
+  toast('Tugas ditolak dan dikembalikan kepada pemilik');
+  await afterShareAction(id, { keepOpen: false });
+}
+async function handoverTask(id) {
+  const t = byId(id); if (!canHandover(t)) return toast('Tugas ini tidak dapat dialihkan.', 'error');
+  const asRecipient = isRecv(t);
+  const r = await actionDialog({ title: 'Alihkan tugas (handover)',
+    text: asRecipient
+      ? `Alihkan "${t.title}" ke pengguna lain. Anda akan kehilangan akses; penerima baru dapat membaca seluruh riwayat & catatan. Pemilik tetap ${senderName(t)}.`
+      : `Alihkan "${t.title}" dari ${recipientName(t)} ke pengguna lain. ${recipientName(t)} kehilangan akses; penerima baru dapat membaca seluruh riwayat & catatan. Anda tetap pemiliknya.`,
+    email: true, note: 'Catatan serah terima (opsional)', ok: 'Alihkan',
+    run: ({ email, note }) => callRpc('handover_task', { p_task_id: String(id), p_email: email, p_note: note }) });
+  if (!r) return;
+  toast(`Tugas dialihkan kepada ${r.recipient_name || 'penerima baru'}`);
+  await afterShareAction(id, { keepOpen: !asRecipient });
+}
+async function saveProgress(id) {
+  const t = byId(id); if (!canProgress(t)) return toast('Progres tugas ini tidak dapat diubah.', 'error');
+  const v = clamp(Math.round(Number($('#fProg')?.value) || 0), 0, 100);
+  if (v === progOf(t)) return toast('Progres tidak berubah');
+  const btn = $('#progSaveBtn'); if (btn) btn.disabled = true; busy(true);
+  try { await callRpc('update_task_progress', { p_task_id: String(id), p_status: null, p_progress: v, p_note: null }); toast(`Progres disimpan: ${v}%`); await afterShareAction(id); }
+  catch (e) { toast('Gagal menyimpan progres: ' + rpcErr(e), 'error'); if (e?.code === '42501') await afterShareAction(id); }
+  finally { busy(false); if ($('#progSaveBtn')) $('#progSaveBtn').disabled = false; }
+}
+async function addNote(id) {
+  const ta = $('#noteText'); const text = (ta?.value || '').trim();
+  if (!text) return toast('Catatan tidak boleh kosong.', 'error');
+  if (text.length > 2000) return toast('Catatan maksimal 2000 karakter.', 'error');
+  const btn = $('#noteSaveBtn'); if (btn?.disabled) return; if (btn) btn.disabled = true; busy(true);
+  try { await callRpc('add_task_note', { p_task_id: String(id), p_text: text }); if (ta) ta.value = ''; toast('Catatan ditambahkan'); loadActivity(id); }
+  catch (e) { toast('Gagal menambah catatan: ' + rpcErr(e), 'error'); if (e?.code === '42501') await afterShareAction(id); }
+  finally { busy(false); if ($('#noteSaveBtn')) $('#noteSaveBtn').disabled = false; }
+}
+/* ---- Riwayat aktivitas (task_activity; RLS: hanya tugas yang boleh dilihat) ---- */
+const FIELD_LABEL = { title: 'judul', description: 'deskripsi', category: 'kategori', importance: 'kepentingan', urgency: 'urgensi', impact: 'dampak',
+  due_date: 'tenggat', estimated_minutes: 'estimasi', recurrence: 'pengulangan', notes: 'catatan tugas' };
+const stLabel = v => STATUS_LABEL[v] || (v === 'waiting' ? 'Menunggu' : v === 'cancelled' ? 'Dibatalkan' : v || '-');
+const who = uid => uid ? `${nameOf(uid)}${user && uid === user.id ? ' (Anda)' : ''}` : 'Sistem';
+function activityHTML(a) {
+  const d = a.details || {}; let txt = '', cls = '', extra = '';
+  switch (a.event_type) {
+    case 'created': txt = d.source === 'recurrence' ? 'membuat jadwal berulang berikutnya' : 'membuat tugas'; break;
+    case 'updated': {
+      const ch = d.changes || {};
+      const parts = Object.keys(ch).map(k => {
+        const v = ch[k] || {};
+        if (k === 'due_date') return `tenggat ${v.old ? fmtDate(v.old) : '–'} → ${v.new ? fmtDate(v.new) : '–'}`;
+        if (k === 'title') return `judul "${v.old ?? ''}" → "${v.new ?? ''}"`;
+        if (['importance', 'urgency', 'impact'].includes(k)) return `${FIELD_LABEL[k]} ${v.old ?? '–'} → ${v.new ?? '–'}`;
+        return FIELD_LABEL[k] || k;
+      });
+      txt = 'mengubah ' + (parts.join(', ') || 'tugas'); break;
+    }
+    case 'status_changed': txt = `mengubah status: ${stLabel(d.old_status)} → ${stLabel(d.new_status)}`; break;
+    case 'completed': txt = 'menyelesaikan tugas'; break;
+    case 'reopened': txt = `membuka kembali tugas (${stLabel(d.new_status)})`; break;
+    case 'progress_changed': txt = `mengubah progres: ${d.old ?? 0}% → ${d.new ?? 0}%`; break;
+    case 'archived': txt = 'mengarsipkan tugas'; cls = 'warn'; break;
+    case 'unarchived': txt = 'membatalkan arsip'; break;
+    case 'assigned': txt = `membagikan tugas kepada ${who(d.user_id)}`; break;
+    case 'unassigned': txt = `melepas ${who(d.user_id)} dari tugas`; cls = 'warn'; break;
+    case 'handover': txt = a.actor_user_id && a.actor_user_id === d.from_user
+        ? `mengalihkan tugasnya kepada ${who(d.to_user)}` : `mengalihkan tugas dari ${who(d.from_user)} kepada ${who(d.to_user)}`; extra = d.note || ''; break;
+    case 'declined': txt = 'menolak tugas'; extra = d.reason ? 'Alasan: ' + d.reason : ''; cls = 'warn'; break;
+    case 'revoked': txt = `mencabut pembagian dari ${who(d.user_id)}`; extra = d.reason ? 'Alasan: ' + d.reason : ''; cls = 'warn'; break;
+    case 'note': txt = 'menulis catatan'; extra = d.text || ''; cls = 'note'; break;
+    default: txt = a.event_type;
+  }
+  return `<div class="act-item ${cls}"><span class="who">${esc(who(a.actor_user_id))}</span> ${esc(txt)}<span class="when">${esc(fmtDateTime(a.event_timestamp))}</span>${extra ? `<div class="txt">${esc(extra)}</div>` : ''}</div>`;
+}
+async function loadActivity(id) {
+  const box = $('#actList'); if (!box) return;
+  const seq = ++actSeq; box.innerHTML = '<div class="muted small">Memuat riwayat…</div>';
+  try {
+    await ensureSession();
+    const { data, error } = await sb.from('task_activity').select('id,event_type,actor_user_id,event_timestamp,details')
+      .eq('task_id', id).order('event_timestamp', { ascending: true }).limit(500);
+    if (error) throw error;
+    const rows = (data || []).slice().sort((a, b) => String(a.event_timestamp).localeCompare(String(b.event_timestamp)) || (Number(a.id) - Number(b.id)));
+    // Nama pelaku/pihak yang belum dikenal (RLS profiles: hanya orang yang terlibat di tugas yang sama)
+    const need = [...new Set(rows.flatMap(a => [a.actor_user_id, a.details?.user_id, a.details?.from_user, a.details?.to_user]).filter(u => u && !names[u]))];
+    if (need.length) {
+      const { data: ps } = await sb.from('profiles').select('user_id,display_name').in('user_id', need.slice(0, 200));
+      (ps || []).forEach(p => { if (p.display_name) names[p.user_id] = p.display_name; });
+    }
+    if (seq !== actSeq || !$('#actList')) return;           // modal sudah ditutup/berganti tugas
+    $('#actList').innerHTML = rows.length ? rows.map(activityHTML).join('') : '<div class="muted small">Belum ada riwayat.</div>';
+    $('#actList').scrollTop = $('#actList').scrollHeight;
+  } catch (e) {
+    if (seq === actSeq && $('#actList')) $('#actList').innerHTML = `<div class="msg error">Gagal memuat riwayat: ${esc(rpcErr(e))}</div>`;
+  }
+}
+function renderCollab(t) {
+  const box = $('#collabBox'); if (!box) return;
+  if (!t) { box.innerHTML = '<div class="msg info">Link Terkait dapat ditambahkan setelah tugas pertama kali disimpan.</div>'; return; }
+  const id = esc(t.id), recv = isRecv(t);
+  let share = '';
+  if (recv) share = `<div class="collab-row"><div class="grow">Dari <b>${esc(senderName(t))}</b> · penerima saat ini: <b>Anda</b>${isArchived(t) ? ' · <span class="badge warn">Diarsipkan pemilik</span>' : ''}</div>
+      ${canHandover(t) ? `<button type="button" class="btn btn-sm" data-action="handover" data-id="${id}">${svg('send', 14)}Alihkan</button>` : ''}
+      <button type="button" class="btn btn-sm" style="color:var(--danger)" data-action="decline" data-id="${id}">Tolak tugas</button></div>`;
+  else if (isShared(t)) share = `<div class="collab-row"><div class="grow">Dibagikan kepada <b>${esc(recipientName(t))}</b></div>
+      ${canHandover(t) ? `<button type="button" class="btn btn-sm" data-action="handover" data-id="${id}">${svg('send', 14)}Alihkan</button>` : ''}
+      <button type="button" class="btn btn-sm" style="color:var(--danger)" data-action="revoke" data-id="${id}">Cabut</button></div>`;
+  else if (canShare(t)) share = `<div class="collab-row"><div class="grow muted">Tugas pribadi — hanya Anda yang dapat melihatnya.</div>
+      <button type="button" class="btn btn-sm btn-primary" data-action="share" data-id="${id}">${svg('share', 14)}Bagikan</button></div>`;
+  else share = `<div class="muted small">Tugas ini tidak dapat dibagikan.</div>`;
+  const prog = canProgress(t) ? `<div class="prog-edit"><input type="range" id="fProg" min="0" max="100" step="5" value="${progOf(t)}" aria-label="Progres">
+      <b id="vProg">${progOf(t)}%</b><button type="button" class="btn btn-sm" id="progSaveBtn" data-action="save-progress" data-id="${id}">Simpan progres</button></div>`
+    : `<div class="muted small">Progres ${progOf(t)}% (hanya-baca)</div>`;
+  const canNote = !(recv && isArchived(t));
+  box.innerHTML = `<div class="collab">
+    <div><h4>Berbagi</h4>${share}</div>
+    <div><h4>Progres</h4>${prog}</div>
+    <div><h4>Aktivitas &amp; Catatan <span class="pill" style="text-transform:none;letter-spacing:0">urut waktu · terbaru di bawah</span></h4>
+      <div class="act-list" id="actList"></div>
+      ${canNote ? `<div class="field" style="margin:10px 0 0"><textarea class="input" id="noteText" maxlength="2000" placeholder="Tulis catatan atau pembaruan pekerjaan…" style="min-height:60px"></textarea></div>
+      <div class="collab-row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn btn-sm btn-primary" id="noteSaveBtn" data-action="add-note" data-id="${id}">Tambah catatan</button></div>` : ''}
+    </div>
+    <div><div class="collab-row"><h4 style="margin:0">Link Terkait</h4><span class="pill" id="linkLimit">0/5 link</span></div>
+      <div id="taskLinksList" style="margin-top:10px"></div>
+      <div id="linkForm" style="margin-top:10px" class="${recv ? 'hidden' : ''}">
+        <div class="row2"><div class="field"><label class="lbl" for="linkLabel">Nama link</label><input class="input" id="linkLabel" maxlength="100" placeholder="Contoh: Google Sheets P&L"></div>
+        <div class="field"><label class="lbl" for="linkUrl">URL</label><input class="input" id="linkUrl" type="url" maxlength="2000" placeholder="https://..."></div></div>
+        <button type="button" class="btn btn-sm btn-primary" data-action="add-link" data-id="${id}" id="linkAddBtn">Tambah link</button>
+      </div>
+    </div></div>`;
+  loadActivity(t.id);
+  loadTaskLinks(t.id);
+}
+
 /* ------------------------- Components ------------------------- */
+function shareBadges(t) {
+  if (isRecv(t)) return `<span class="badge from" title="Dibagikan kepada Anda">${svg('inbox', 11)} Dari: ${esc(senderName(t))}</span>`
+    + (progOf(t) ? `<span class="badge prog">${progOf(t)}%<span class="bar"><i style="width:${progOf(t)}%"></i></span></span>` : '')
+    + (isArchived(t) ? `<span class="badge warn">Diarsipkan pemilik</span>` : '');
+  if (isShared(t)) return `<span class="badge to" title="Anda membagikan tugas ini">${svg('send', 11)} Ke: ${esc(recipientName(t))}</span>`
+    + (progOf(t) ? `<span class="badge prog">${progOf(t)}%<span class="bar"><i style="width:${progOf(t)}%"></i></span></span>` : '');
+  return progOf(t) && !isDone(t) ? `<span class="badge prog">${progOf(t)}%<span class="bar"><i style="width:${progOf(t)}%"></i></span></span>` : '';
+}
 function taskCard(t, { compact = false } = {}) {
-  const s = scoreOf(t), done = isDone(t), od = isOverdue(t), id = esc(t.id);
+  const s = scoreOf(t), done = isDone(t), od = isOverdue(t), id = esc(t.id), recv = isRecv(t), locked = recv && isArchived(t);
   const dk = t.due_date ? daysUntil(t.due_date) : null;
-  return `<article class="task lvl-${s.level.key} ${done ? 'is-done' : ''}">
-    <button class="check ${done ? 'on' : ''}" data-action="toggle" data-id="${id}" title="${done ? 'Buka kembali' : 'Tandai selesai'}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}">${svg('check', 13)}</button>
+  return `<article class="task lvl-${s.level.key} ${done ? 'is-done' : ''} ${recv ? 'is-recv' : ''}">
+    <button class="check ${done ? 'on' : ''}" data-action="toggle" data-id="${id}" ${locked ? 'disabled' : ''} title="${done ? 'Buka kembali' : 'Tandai selesai'}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}">${svg('check', 13)}</button>
     <div class="task-body">
       <div class="task-top"><h4 class="task-title">${esc(t.title)}</h4><span class="score" style="--lvl:${s.level.color}" title="Skor prioritas">${s.score}</span></div>
       ${t.description && !compact ? `<p class="task-desc">${esc(t.description)}</p>` : ''}
       <div class="meta">
+        ${shareBadges(t)}
         <span class="badge lvl" style="--lvl:${s.level.color}">${s.level.label}</span>
         ${t.category ? `<span class="badge">${esc(t.category)}</span>` : ''}
         ${t.due_date ? `<span class="badge ${od ? 'danger' : (!done && dk === 0) ? 'warn' : ''}">${svg('calendar', 11)} ${esc(dueLabel(t))}</span>` : ''}
@@ -1067,8 +1594,11 @@ function taskCard(t, { compact = false } = {}) {
       ${compact ? '' : `<details class="why"><summary>Kenapa skornya ${s.score}?</summary>${explainHTML(s)}</details>`}
     </div>
     <div class="task-actions">
-      <button class="icon-btn" data-action="edit" data-id="${id}" title="Edit" aria-label="Edit">${svg('edit', 16)}</button>
-      <button class="icon-btn danger" data-action="delete" data-id="${id}" title="Hapus" aria-label="Hapus">${svg('trash', 16)}</button>
+      ${recv
+        ? `<button class="icon-btn" data-action="edit" data-id="${id}" title="Lihat detail" aria-label="Lihat detail">${svg('eye', 16)}</button>`
+        : `<button class="icon-btn" data-action="edit" data-id="${id}" title="Edit" aria-label="Edit">${svg('edit', 16)}</button>
+      ${isArchived(t) ? '' : `<button class="icon-btn" data-action="share-open" data-id="${id}" title="${isShared(t) ? 'Kelola berbagi' : 'Bagikan'}" aria-label="${isShared(t) ? 'Kelola berbagi' : 'Bagikan'}">${svg('share', 16)}</button>`}
+      <button class="icon-btn danger" data-action="delete" data-id="${id}" title="Hapus" aria-label="Hapus">${svg('trash', 16)}</button>`}
     </div>
   </article>`;
 }
@@ -1092,10 +1622,13 @@ function hbars(items, emptyText = 'Belum ada data.') {
 function skeleton() { return `<div class="list">${'<div class="skeleton"></div>'.repeat(5)}</div>`; }
 
 /* ------------------------- Views ------------------------- */
-function computeStats() {
+function computeStats(tasks = statTasks()) {
   const today = todayStr(); const [ws, we] = weekRange();
   const active = tasks.filter(isActive), done = tasks.filter(isDone);
   return {
+    total: tasks.length,
+    doing: active.filter(t => st(t) === ST.DOING).length,
+    avgProg: active.length ? Math.round(active.reduce((a, t) => a + progOf(t), 0) / active.length) : 0,
     active: active.length,
     doneToday: done.filter(t => localDateOfISO(t.completed_at) === today).length,
     overdue: active.filter(isOverdue).length,
@@ -1107,8 +1640,9 @@ function computeStats() {
   };
 }
 function renderDashboard() {
-  if (!tasks.length) return `<div class="grid stats">${statCard('Tugas aktif', 0)}${statCard('Selesai hari ini', 0)}${statCard('Terlambat', 0)}${statCard('Jatuh tempo hari ini', 0)}</div><div style="margin-top:16px">${emptyState('Belum ada tugas. Mulai dengan menambahkan tugas pertama Anda.')}</div>`;
-  const s = computeStats(); const rec = recommended(5); const top = rec[0];
+  const tasks = statTasks();   // M4.2a: seluruh isi Dashboard mengikuti filter cakupan
+  if (!tasks.length) return `${scopeBar()}<div class="grid stats">${statCard('Tugas aktif', 0)}${statCard('Selesai hari ini', 0)}${statCard('Terlambat', 0)}${statCard('Jatuh tempo hari ini', 0)}</div><div style="margin-top:16px">${emptyState(ui.scope === 'all' ? 'Belum ada tugas. Mulai dengan menambahkan tugas pertama Anda.' : scopeEmpty(), ui.scope !== 'received')}</div>`;
+  const s = computeStats(tasks); const rec = recommended(5, tasks); const top = rec[0];
   const days = []; for (let i = 6; i >= 0; i--) { const d = addDays(todayStr(), -i); days.push(d); }
   const doneBy = d => tasks.filter(t => isDone(t) && localDateOfISO(t.completed_at) === d).length;
   const weekItems = days.map(d => ({ label: fmtDate(d, { weekday: 'short' }), title: fmtDate(d), value: doneBy(d), cls: d === todayStr() ? 'today' : '' }));
@@ -1118,9 +1652,9 @@ function renderDashboard() {
   const catMap = {}; tasks.filter(isActive).forEach(t => { const c = t.category || 'Tanpa kategori'; catMap[c] = (catMap[c] || 0) + 1; });
   const catItems = Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }));
   const trend = prevTotal === 0 ? (weekTotal ? 'Naik dari 0 minggu lalu' : 'Belum ada penyelesaian') : `${weekTotal >= prevTotal ? '▲' : '▼'} ${Math.abs(Math.round((weekTotal - prevTotal) / prevTotal * 100))}% vs 7 hari sebelumnya`;
-  return `
+  return `${scopeBar()}
   <div class="grid stats">
-    ${statCard('Tugas aktif', s.active, `${s.done} sudah selesai`, 'pri', 'list')}
+    ${statCard('Tugas aktif', s.active, `${s.doing} dikerjakan · progres rata-rata ${s.avgProg}%`, 'pri', 'list')}
     ${statCard('Selesai hari ini', s.doneToday, 'Terus pertahankan!', 'ok', 'completed')}
     ${statCard('Terlambat', s.overdue, s.overdue ? 'Perlu segera ditangani' : 'Tidak ada yang terlambat 👍', s.overdue ? 'danger' : '', 'alert')}
     ${statCard('Jatuh tempo hari ini', s.dueToday, '', s.dueToday ? 'warn' : '', 'clock')}
@@ -1131,7 +1665,7 @@ function renderDashboard() {
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div>
-      ${top ? `<div class="card hero"><div class="big-score">${scoreOf(top).score}</div><div class="eyebrow">⚡ Kerjakan ini dulu</div><h2>${esc(top.title)}</h2><p>${esc(reasonText(top))}</p>
+      ${top ? `<div class="card hero"><div class="big-score">${scoreOf(top).score}</div><div class="eyebrow">⚡ Kerjakan ini dulu${isRecv(top) ? ' · dari ' + esc(senderName(top)) : ''}</div><h2>${esc(top.title)}</h2><p>${esc(reasonText(top))}</p>
         <div class="hero-actions"><button class="btn btn-sm" data-action="toggle" data-id="${esc(top.id)}">${svg('check', 14)}Tandai selesai</button>${st(top) !== ST.DOING ? `<button class="btn btn-sm" data-action="start" data-id="${esc(top.id)}">Mulai kerjakan</button>` : ''}<button class="btn btn-sm" data-action="edit" data-id="${esc(top.id)}">Detail</button></div></div>`
       : `<div class="card empty">🎉 Semua tugas sudah selesai!</div>`}
       <div class="section-title">Rekomendasi hari ini <span class="pill">urut skor prioritas</span></div>
@@ -1185,7 +1719,8 @@ function renderUpcoming() {
 }
 function filteredTasks() {
   const q = ui.search.trim().toLowerCase();
-  let arr = tasks.filter(t => {
+  const base = ui.src === 'own' ? tasks : ui.src === 'received' ? received : viewTasks();
+  let arr = base.filter(t => {
     if (ui.status === 'active' && !isActive(t)) return false;
     if ([ST.TODO, ST.DOING, ST.DONE].includes(ui.status) && st(t) !== ui.status) return false;
     if (ui.cat && (t.category || '') !== ui.cat) return false;
@@ -1210,27 +1745,31 @@ function renderAll() {
     <select class="input" data-filter="status" aria-label="Status">${opt('active', 'Aktif (belum selesai)', ui.status)}${opt('all', 'Semua status', ui.status)}${opt(ST.TODO, 'Belum mulai', ui.status)}${opt(ST.DOING, 'Sedang dikerjakan', ui.status)}${opt(ST.DONE, 'Selesai', ui.status)}</select>
     <select class="input" data-filter="level" aria-label="Level prioritas">${opt('', 'Semua prioritas', ui.level)}${LEVELS.map(l => opt(l.key, l.label + ' (' + l.min + '+)', ui.level)).join('')}</select>
     <select class="input" data-filter="sort" aria-label="Urutkan">${opt('priority', 'Urut: Prioritas', ui.sort)}${opt('due', 'Urut: Tenggat terdekat', ui.sort)}${opt('newest', 'Urut: Terbaru dibuat', ui.sort)}${opt('title', 'Urut: Judul A–Z', ui.sort)}</select>
+    <select class="input" data-filter="src" aria-label="Sumber tugas">${opt('all', 'Milik saya + diterima', ui.src)}${opt('own', 'Milik saya', ui.src)}${opt('received', 'Diterima dari orang lain', ui.src)}</select>
     <label class="chk"><input type="checkbox" data-filter="overdue" ${ui.overdue ? 'checked' : ''}> Hanya terlambat</label>
   </div><div id="listWrap">${allListHTML()}</div>`;
 }
 function allListHTML() {
-  if (!tasks.length) return emptyState('Belum ada tugas.');
+  const total = viewTasks().length;
+  if (!total) return emptyState('Belum ada tugas.');
   const arr = filteredTasks();
-  return `<div class="result-info">Menampilkan ${arr.length} dari ${tasks.length} tugas</div>${listOf(arr, 'Tidak ada tugas yang cocok dengan filter.')}`;
+  return `<div class="result-info">Menampilkan ${arr.length} dari ${total} tugas${received.length ? ` (${tasks.length} milik saya · ${received.length} diterima)` : ''}</div>${listOf(arr, 'Tidak ada tugas yang cocok dengan filter.')}`;
 }
 function miniCard(t, mode) {
-  const s = scoreOf(t), id = esc(t.id), q = quadOf(t);
-  const sel = mode === 'quad'
+  const s = scoreOf(t), id = esc(t.id), q = quadOf(t), recv = isRecv(t), locked = recv && isArchived(t);
+  // Tugas diterima: tidak bisa dipindah kuadran (prioritas milik pemilik); status lewat RPC di Kanban
+  const canDrag = !locked && !(recv && mode === 'quad');
+  const sel = locked ? '' : (recv && mode === 'quad') ? `<span class="small muted">Prioritas diatur pemilik</span>` : mode === 'quad'
     ? `<select class="input" data-change="quad" data-id="${id}" aria-label="Pindah kuadran">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === q ? 'selected' : ''}>${QUADS[n].title}</option>`).join('')}</select>`
     : `<select class="input" data-change="status" data-id="${id}" aria-label="Ubah status">${[ST.TODO, ST.DOING, ST.DONE].map(v => `<option value="${v}" ${v === st(t) ? 'selected' : ''}>${STATUS_LABEL[v]}</option>`).join('')}</select>`;
-  return `<div class="mini" draggable="true" data-drag="${id}">
+  return `<div class="mini ${recv ? 'is-recv' : ''} ${canDrag ? '' : 'no-drag'}" ${canDrag ? `draggable="true" data-drag="${id}"` : ''}>
     <div class="mini-top"><div class="mini-title" data-action="edit" data-id="${id}">${esc(t.title)}</div><span class="score" style="--lvl:${s.level.color}" title="Skor prioritas ${s.score} (${s.level.label})">${s.score}</span></div>
-    <div class="meta"><span class="badge">K${lvl15(t.importance)} · U${lvl15(t.urgency)} · D${lvl15(t.impact)}</span>${t.due_date ? `<span class="badge ${isOverdue(t) ? 'danger' : ''}">${esc(dueLabel(t))}</span>` : ''}${t.category ? `<span class="badge">${esc(t.category)}</span>` : ''}</div>
-    <div class="mini-move">${sel}${mode === 'quad' ? `<button class="icon-btn" data-action="toggle" data-id="${id}" title="Tandai selesai" aria-label="Tandai selesai">${svg('check', 15)}</button>` : ''}</div>
+    <div class="meta">${shareBadges(t)}<span class="badge">K${lvl15(t.importance)} · U${lvl15(t.urgency)} · D${lvl15(t.impact)}</span>${t.due_date ? `<span class="badge ${isOverdue(t) ? 'danger' : ''}">${esc(dueLabel(t))}</span>` : ''}${t.category ? `<span class="badge">${esc(t.category)}</span>` : ''}</div>
+    <div class="mini-move">${sel}${mode === 'quad' && !locked ? `<button class="icon-btn" data-action="toggle" data-id="${id}" title="Tandai selesai" aria-label="Tandai selesai">${svg('check', 15)}</button>` : ''}</div>
   </div>`;
 }
 function renderMatrix() {
-  const active = tasks.filter(isActive);
+  const active = viewTasks().filter(isActive);
   const by = { 1: [], 2: [], 3: [], 4: [] }; active.forEach(t => by[quadOf(t)].push(t));
   return `<p class="muted" style="margin-top:0">Tugas dikelompokkan otomatis: <b>Penting</b> = kepentingan ≥ ${MATRIX_THRESHOLD}, <b>Mendesak</b> = urgensi ≥ ${MATRIX_THRESHOLD}. Seret kartu ke kuadran lain (laptop) atau gunakan menu pilihan di kartu (HP). Memindahkan kartu akan menyesuaikan nilai kepentingan/urgensi dan menyimpannya ke cloud.</p>
   <div class="matrix">${[1, 2, 3, 4].map(q => `<section class="quad" style="--qc:${QUADS[q].color}" data-drop="quad" data-value="${q}">
@@ -1243,9 +1782,9 @@ function renderKanban() {
   const cols = [[ST.TODO, 'Belum Mulai', 'var(--muted)'], [ST.DOING, 'Sedang Dikerjakan', 'var(--info)'], [ST.DONE, 'Selesai', 'var(--ok)']];
   return `<p class="muted" style="margin-top:0">Seret kartu antar kolom atau ubah status lewat menu di kartu. Kolom "Selesai" menampilkan 30 tugas terakhir.</p>
   <div class="kanban">${cols.map(([s, label, c]) => {
-    let arr = tasks.filter(t => st(t) === s);
+    let arr = viewTasks().filter(t => st(t) === s);
     arr = s === ST.DONE ? arr.sort((a, b) => String(b.completed_at || '').localeCompare(String(a.completed_at || ''))).slice(0, 30) : arr.sort(cmpPriority);
-    const total = tasks.filter(t => st(t) === s).length;
+    const total = viewTasks().filter(t => st(t) === s).length;
     return `<section class="kcol" data-drop="status" data-value="${s}"><div class="kcol-h"><span class="kd" style="background:${c}"></span>${label}<span class="pill" style="margin-left:auto">${total}</span></div>
       <div class="items">${arr.map(t => miniCard(t, 'status')).join('') || '<div class="muted small" style="padding:20px;text-align:center">Kosong</div>'}</div></section>`;
   }).join('')}</div>`;
@@ -1253,7 +1792,7 @@ function renderKanban() {
 function renderCalendar() {
   const y = ui.calY, m = ui.calM; const first = new Date(y, m, 1); const offset = (first.getDay() + 6) % 7;
   const start = new Date(y, m, 1 - offset); const today = todayStr();
-  const map = {}; tasks.forEach(t => { const d = dOnly(t.due_date); if (d) (map[d] ||= []).push(t); });
+  const map = {}; viewTasks().forEach(t => { const d = dOnly(t.due_date); if (d) (map[d] ||= []).push(t); });
   Object.values(map).forEach(a => a.sort((p, q) => (isDone(p) - isDone(q)) || cmpPriority(p, q)));
   const weeks = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7);
   let cells = '';
@@ -1261,7 +1800,7 @@ function renderCalendar() {
     const d = new Date(start); d.setDate(start.getDate() + i); const ds = fmtD(d); const arr = map[ds] || [];
     cells += `<button type="button" class="cal-cell ${d.getMonth() !== m ? 'other' : ''} ${ds === today ? 'today' : ''} ${ds === ui.calSel ? 'sel' : ''}" data-action="cal-day" data-date="${ds}" aria-label="${esc(fmtDate(ds))}, ${arr.length} tugas">
       <span class="cal-num">${d.getDate()}</span>
-      ${arr.slice(0, 3).map(t => `<span class="chip lvl-${scoreOf(t).level.key} ${isDone(t) ? 'done' : ''}">${esc(t.title)}</span>`).join('')}
+      ${arr.slice(0, 3).map(t => `<span class="chip lvl-${scoreOf(t).level.key} ${isDone(t) ? 'done' : ''} ${isRecv(t) ? 'recv' : ''}" title="${isRecv(t) ? 'Dari: ' + esc(senderName(t)) : ''}">${esc(t.title)}</span>`).join('')}
       ${arr.length > 3 ? `<span class="more">+${arr.length - 3} lagi</span>` : ''}
       ${arr.length ? `<span class="dots">${arr.slice(0, 5).map(t => `<i class="lvl-${scoreOf(t).level.key}"></i>`).join('')}</span>` : ''}
     </button>`;
@@ -1284,7 +1823,7 @@ function renderCompleted() {
   const arr = all.filter(t => !q || `${t.title} ${t.description || ''} ${t.category || ''}`.toLowerCase().includes(q))
     .sort((a, b) => String(b.completed_at || b.updated_at || '').localeCompare(String(a.completed_at || a.updated_at || '')));
   return `<div class="toolbar"><input type="search" class="input search" data-filter="csearch" placeholder="Cari tugas selesai…" value="${esc(ui.csearch)}" aria-label="Cari tugas selesai">
-    ${all.length ? `<button class="btn" data-action="delete-completed" style="color:var(--danger)">${svg('trash', 15)}Hapus semua tugas selesai</button>` : ''}</div>
+    ${all.some(t => !isShared(t)) ? `<button class="btn" data-action="delete-completed" style="color:var(--danger)">${svg('trash', 15)}Hapus semua tugas selesai</button>` : ''}</div>
     <div id="clistWrap">${completedListHTML(arr, all.length)}</div>`;
 }
 function completedListHTML(arr, total) {
@@ -1292,8 +1831,11 @@ function completedListHTML(arr, total) {
   return `<div class="result-info">Menampilkan ${arr.length} dari ${total} tugas selesai · klik ✓ untuk membuka kembali</div>${listOf(arr, 'Tidak ada yang cocok.')}`;
 }
 function renderAnalytics() {
-  if (!tasks.length) return emptyState('Analitik akan muncul setelah Anda memiliki tugas.');
+  const tasks = statTasks();   // M4.2a: seluruh isi Analitik mengikuti filter cakupan
+  if (!tasks.length) return scopeBar() + emptyState(ui.scope === 'all' ? 'Analitik akan muncul setelah Anda memiliki tugas.' : scopeEmpty(), false);
   const done = tasks.filter(isDone), active = tasks.filter(isActive);
+  const doing = active.filter(t => st(t) === ST.DOING).length;
+  const avgProg = active.length ? Math.round(active.reduce((a, t) => a + progOf(t), 0) / active.length) : 0;
   const withDue = done.filter(t => t.due_date && t.completed_at);
   const onTime = withDue.filter(t => localDateOfISO(t.completed_at) <= dOnly(t.due_date)).length;
   const avgEst = (() => { const a = tasks.filter(t => Number(t.estimated_minutes) > 0); return a.length ? Math.round(a.reduce((s, t) => s + Number(t.estimated_minutes), 0) / a.length) : 0; })();
@@ -1310,11 +1852,15 @@ function renderAnalytics() {
   const recItems = Object.keys(REC_LABEL).map(r => ({ label: REC_LABEL[r], value: tasks.filter(t => recOf(t) === r && isActive(t)).length }));
   const cats = {}; tasks.forEach(t => { const c = t.category || 'Tanpa kategori'; cats[c] ||= { a: 0, d: 0, m: 0 }; isDone(t) ? cats[c].d++ : (cats[c].a++, cats[c].m += Number(t.estimated_minutes) || 0); });
   const catRows = Object.entries(cats).sort((a, b) => (b[1].a + b[1].d) - (a[1].a + a[1].d));
-  return `<div class="grid stats">
+  return `${scopeBar()}<div class="grid stats">
     ${statCard('Total tugas', tasks.length, `${active.length} aktif · ${done.length} selesai`, 'pri', 'list')}
-    ${statCard('Tepat waktu', withDue.length ? Math.round(onTime / withDue.length * 100) + '%' : '–', `${onTime} dari ${withDue.length} tugas bertenggat`, 'ok', 'target')}
-    ${statCard('Rata-rata estimasi', avgEst ? fmtMin(avgEst) : '–', 'Per tugas', '', 'clock')}
+    ${statCard('Selesai', done.length, 'Status Selesai', 'ok', 'completed')}
+    ${statCard('Sedang dikerjakan', doing, `${active.length - doing} aktif lainnya belum dimulai/menunggu`, '', 'clock')}
     ${statCard('Terlambat saat ini', active.filter(isOverdue).length, '', active.filter(isOverdue).length ? 'danger' : '', 'alert')}
+    ${statCard('Tingkat penyelesaian', pct + '%', `${done.length} dari ${tasks.length} tugas`, 'ok', 'target')}
+    ${statCard('Tepat waktu', withDue.length ? Math.round(onTime / withDue.length * 100) + '%' : '–', `${onTime} dari ${withDue.length} tugas bertenggat`, 'ok', 'target')}
+    ${statCard('Progres rata-rata', avgProg + '%', `${active.length} tugas aktif`, 'pri', 'flame')}
+    ${statCard('Rata-rata estimasi', avgEst ? fmtMin(avgEst) : '–', 'Per tugas', '', 'clock')}
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="card-h"><h3>Tugas selesai per minggu</h3><span class="pill">8 minggu terakhir</span></div>${vbars(weeks)}</div>
@@ -1330,11 +1876,37 @@ function renderAnalytics() {
     ${catRows.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.a}</td><td class="n">${v.d}</td><td class="n">${Math.round(v.d / (v.a + v.d) * 100)}%</td><td class="n">${v.m ? fmtMin(v.m) : '–'}</td></tr>`).join('')}
   </tbody></table></div></div>`;
 }
+/* ------------------------- M4: tampilan berbagi ------------------------- */
+function renderMine() {
+  const active = tasks.filter(isActive).sort(cmpPriority), done = tasks.filter(isDone).length;
+  const sharedN = tasks.filter(t => isShared(t) && isActive(t)).length;
+  return `<p class="muted" style="margin-top:0">Semua tugas milik Anda — pribadi maupun yang Anda bagikan${sharedN ? ` (${sharedN} sedang dibagikan)` : ''}. Tugas yang diterima dari orang lain ada di menu <b>Ditugaskan ke Saya</b>.</p>
+    <div class="section-title">Aktif <span class="pill">${active.length}</span>${done ? `<span class="pill">${done} selesai — lihat menu Selesai</span>` : ''}</div>
+    ${active.length ? listOf(active) : emptyState('Belum ada tugas aktif milik Anda.')}`;
+}
+function renderReceived() {
+  const act = received.filter(isActive).sort(cmpPriority);
+  const done = received.filter(isDone).sort((a, b) => String(b.completed_at || '').localeCompare(String(a.completed_at || '')));
+  if (!received.length) return `<div class="empty card"><div class="em-ic">📥</div><div>Belum ada tugas yang dibagikan kepada Anda.</div><div class="small" style="margin-top:6px">Tugas yang dikirim pengguna lain akan muncul di sini dan juga di Semua Tugas, Kalender, Kanban, dan Matriks.</div></div>`;
+  return `<p class="muted" style="margin-top:0">Tugas dari pengguna lain. Anda dapat mengubah <b>status &amp; progres</b>, menulis catatan, mengalihkan, atau menolak (buka detail tugas); isi tugas hanya dapat diubah pemiliknya. Pemilik dapat melihat setiap perubahan Anda.</p>
+    <div class="section-title">Aktif <span class="pill">${act.length}</span></div>${listOf(act, 'Tidak ada tugas aktif yang diterima.')}
+    ${done.length ? `<div class="section-title">Selesai <span class="pill">${done.length}</span></div>${listOf(done, '', { compact: true })}` : ''}`;
+}
+function renderSent() {
+  const mine = tasks.filter(isShared);
+  if (!mine.length) return `<div class="empty card"><div class="em-ic">📤</div><div>Anda belum membagikan tugas kepada siapa pun.</div><div class="small" style="margin-top:6px">Buka tugas milik Anda lalu tekan <b>Bagikan</b> (ikon berbagi di kartu atau di detail tugas).</div></div>`;
+  const rows = mine.slice().sort((a, b) => (isDone(a) - isDone(b)) || cmpPriority(a, b));
+  return `<p class="muted" style="margin-top:0">Tugas milik Anda yang sedang dibagikan. Status dan progres diperbarui oleh penerima; tekan muat ulang untuk melihat pembaruan terbaru. Klik judul untuk melihat riwayat, mengalihkan, atau mencabut.</p>
+    <div class="card" style="margin-bottom:16px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tugas</th><th>Penerima</th><th>Status</th><th style="text-align:right">Progres</th><th>Tenggat</th></tr></thead><tbody>
+    ${rows.map(t => `<tr><td><button class="link-btn" data-action="edit" data-id="${esc(t.id)}">${esc(t.title)}</button></td><td>${esc(recipientName(t))}</td><td>${STATUS_LABEL[st(t)]}</td><td class="n">${progOf(t)}%<span class="sent-bar"><i style="width:${progOf(t)}%"></i></span></td><td>${t.due_date ? `<span class="${isOverdue(t) ? 'badge danger' : ''}">${esc(dueLabel(t))}</span>` : '–'}</td></tr>`).join('')}
+    </tbody></table></div></div>
+    ${listOf(rows, '', { compact: true })}`;
+}
 function renderBackup() {
   const cfg = getConfig();
   return `<div class="grid g2e">
     <div class="card"><div class="card-h"><h3>Ekspor data</h3></div>
-      <p class="muted" style="margin-top:0">Unduh salinan seluruh tugas Anda (${tasks.length} tugas). Simpan file JSON sebagai cadangan yang bisa dipulihkan; CSV untuk dibuka di Excel/Google Sheets.</p>
+      <p class="muted" style="margin-top:0">Unduh salinan seluruh tugas milik Anda (${ownTasks().length} tugas). Simpan file JSON sebagai cadangan yang bisa dipulihkan; CSV untuk dibuka di Excel/Google Sheets.${received.length ? ` Tugas yang diterima dari orang lain (${received.length}) tidak ikut diekspor.` : ''}</p>
       <div class="backup-actions"><button class="btn btn-primary" data-action="export-json">${svg('backup', 16)}Ekspor JSON</button><button class="btn" data-action="export-csv">${svg('backup', 16)}Ekspor CSV</button></div></div>
     <div class="card"><div class="card-h"><h3>Impor / pulihkan dari JSON</h3></div>
       <p class="muted" style="margin-top:0">Data divalidasi terlebih dahulu. Tugas yang sudah ada (judul + tenggat + kategori sama) akan dilewati agar tidak ganda.</p>
@@ -1342,8 +1914,8 @@ function renderBackup() {
         <button class="btn" data-action="pick-import">${svg('upload', 16)}Pilih file JSON</button><div class="small muted" style="margin-top:6px">Maks. 5 MB · format hasil Ekspor JSON aplikasi ini</div></div>
       <div id="importReport" class="import-report"></div></div>
     <div class="card"><div class="card-h"><h3>Pembersihan data</h3></div>
-      <p class="muted" style="margin-top:0">Hapus permanen semua tugas berstatus Selesai (${tasks.filter(isDone).length} tugas). Disarankan ekspor dulu sebagai cadangan.</p>
-      <button class="btn" style="color:var(--danger)" data-action="delete-completed" ${tasks.some(isDone) ? '' : 'disabled'}>${svg('trash', 15)}Hapus tugas selesai</button></div>
+      <p class="muted" style="margin-top:0">Hapus permanen semua tugas <b>pribadi</b> berstatus Selesai (${deletableDone().length} tugas). Tugas yang Anda bagikan tidak ikut terhapus agar riwayat penerima tetap aman. Disarankan ekspor dulu sebagai cadangan.</p>
+      <button class="btn" style="color:var(--danger)" data-action="delete-completed" ${deletableDone().length ? '' : 'disabled'}>${svg('trash', 15)}Hapus tugas selesai</button></div>
     <div class="card"><div class="card-h"><h3>Akun &amp; tampilan</h3></div>
       <p style="margin-top:0">Masuk sebagai <b>${esc(user?.email || '')}</b></p>
       <p class="muted small">Sinkronisasi: data dimuat dari Supabase saat aplikasi dibuka, saat Anda kembali ke tab ini, setiap 5 menit selama tab aktif, dan saat tombol muat ulang ditekan. Perubahan dari perangkat lain tidak tampil seketika.</p>
@@ -1359,15 +1931,18 @@ function renderBackup() {
 
 /* ------------------------- Render dispatcher ------------------------- */
 function buildNav() {
-  $('#nav').innerHTML = VIEWS.map(([k, label, ic], i) => `${i === 9 ? '<div class="nav-label">Lainnya</div>' : i === 0 ? '<div class="nav-label">Menu</div>' : ''}<button class="nav-item" data-view="${k}">${svg(ic)}<span>${label}</span><span class="count hidden" id="cnt-${k}"></span></button>`).join('');
+  $('#nav').innerHTML = VIEWS.map(([k, label, ic]) => `${NAV_GROUPS[k] ? `<div class="nav-label">${NAV_GROUPS[k]}</div>` : ''}<button class="nav-item" data-view="${k}">${svg(ic)}<span>${label}</span><span class="count hidden" id="cnt-${k}"></span></button>`).join('');
 }
 function updateCounts() {
   const today = todayStr();
   const set = (k, v, alert) => { const el = $('#cnt-' + k); if (!el) return; el.textContent = v; el.classList.toggle('hidden', !v); el.classList.toggle('alert', !!alert); };
   const od = tasks.filter(isOverdue).length;
   set('today', tasks.filter(t => isActive(t) && dOnly(t.due_date) <= today && t.due_date).length, od > 0);
-  set('all', tasks.filter(isActive).length);
+  set('all', viewTasks().filter(isActive).length);
   set('completed', tasks.filter(isDone).length);
+  set('mine', tasks.filter(isActive).length);
+  set('received', received.filter(isActive).length);
+  set('sent', tasks.filter(t => isShared(t) && isActive(t)).length);
 }
 function render() {
   if ($('#appScreen').classList.contains('hidden')) return;
@@ -1375,7 +1950,8 @@ function render() {
   const title = (VIEWS.find(v => v[0] === view) || VIEWS[0])[1];
   $('#viewTitle').textContent = title; document.title = title + ' · Productivity Hub';
   const fn = { dashboard: renderDashboard, today: renderToday, upcoming: renderUpcoming, all: renderAll, matrix: renderMatrix,
-    kanban: renderKanban, calendar: renderCalendar, completed: renderCompleted, analytics: renderAnalytics, backup: renderBackup }[view] || renderDashboard;
+    kanban: renderKanban, calendar: renderCalendar, completed: renderCompleted, analytics: renderAnalytics, backup: renderBackup,
+    mine: renderMine, received: renderReceived, sent: renderSent }[view] || renderDashboard;
   const scrollY = window.scrollY;
   $('#view').innerHTML = (!loadedOnce && view !== 'backup') ? skeleton() : fn();
   window.scrollTo(0, scrollY);
@@ -1395,12 +1971,16 @@ function download(name, content, mime) {
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+/* M4: ekspor/impor/hapus massal HANYA memproses tugas milik sendiri (saringan ganda) */
+const ownTasks = () => tasks.filter(t => !isRecv(t) && user && t.user_id === user.id);
+const deletableDone = () => ownTasks().filter(t => isDone(t) && !isShared(t));
 function exportJSON() {
-  if (!tasks.length) return toast('Tidak ada tugas untuk diekspor.', 'error');
-  const data = { app: 'Personal Productivity Hub', version: 1, exported_at: new Date().toISOString(), count: tasks.length,
-    tasks: tasks.map(t => Object.fromEntries(FIELDS.filter(f => f !== 'user_id').map(f => [f, t[f] ?? null]))) };
+  const own = ownTasks();
+  if (!own.length) return toast('Tidak ada tugas untuk diekspor.', 'error');
+  const data = { app: 'Personal Productivity Hub', version: 1, exported_at: new Date().toISOString(), count: own.length,
+    tasks: own.map(t => Object.fromEntries(FIELDS.filter(f => f !== 'user_id').map(f => [f, t[f] ?? null]))) };
   download(`productivity-backup-${todayStr()}.json`, JSON.stringify(data, null, 2), 'application/json');
-  toast(`${tasks.length} tugas diekspor ke JSON`);
+  toast(`${own.length} tugas diekspor ke JSON`);
 }
 function csvCell(v) {
   let s = v == null ? '' : String(v);
@@ -1408,12 +1988,13 @@ function csvCell(v) {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 function exportCSV() {
-  if (!tasks.length) return toast('Tidak ada tugas untuk diekspor.', 'error');
+  const own = ownTasks();
+  if (!own.length) return toast('Tidak ada tugas untuk diekspor.', 'error');
   const cols = FIELDS.filter(f => f !== 'user_id');
   const head = [...cols, 'priority_score', 'priority_level', 'eisenhower_quadrant'];
-  const rows = tasks.slice().sort(cmpPriority).map(t => { const s = scoreOf(t); return [...cols.map(c => t[c]), s.score, s.level.label, 'Q' + quadOf(t)].map(csvCell).join(','); });
+  const rows = own.slice().sort(cmpPriority).map(t => { const s = scoreOf(t); return [...cols.map(c => t[c]), s.score, s.level.label, 'Q' + quadOf(t)].map(csvCell).join(','); });
   download(`productivity-tasks-${todayStr()}.csv`, '﻿' + [head.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
-  toast(`${tasks.length} tugas diekspor ke CSV`);
+  toast(`${own.length} tugas diekspor ke CSV`);
 }
 const dupKey = t => [String(t.title || '').trim().toLowerCase(), dOnly(t.due_date) || '', String(t.category || '').trim().toLowerCase()].join('|');
 function cleanRow(r) {
@@ -1452,7 +2033,7 @@ async function handleImportFile(file) {
   const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.tasks) ? raw.tasks : null);
   if (!arr) { rep.innerHTML = '<div class="msg error">Format tidak dikenali. File harus berisi daftar tugas atau objek {"tasks": [...]} hasil ekspor aplikasi ini.</div>'; return; }
   if (arr.length > 5000) { rep.innerHTML = '<div class="msg error">Maksimal 5000 tugas per impor.</div>'; return; }
-  const existing = new Set(tasks.map(dupKey)), seen = new Set(); const valid = [], dups = [], invalid = [];
+  const existing = new Set(ownTasks().map(dupKey)), seen = new Set(); const valid = [], dups = [], invalid = [];
   arr.forEach((r, i) => {
     const c = cleanRow(r); if (c.error) { invalid.push(`Data #${i + 1}: ${c.error}`); return; }
     const k = dupKey(c.row); if (existing.has(k) || seen.has(k)) { dups.push(c.row.title); return; }
@@ -1475,14 +2056,15 @@ async function confirmImport() {
   finally { busy(false); pendingImport = null; await loadTasks(true); }
 }
 async function deleteCompleted() {
-  const done = tasks.filter(isDone); if (!done.length) return;
-  const ok = await confirmDialog(`Hapus permanen ${done.length} tugas yang sudah selesai? Tindakan ini tidak dapat dibatalkan. Disarankan ekspor JSON terlebih dahulu.`, { title: 'Hapus tugas selesai', yes: `Hapus ${done.length} tugas` });
+  const done = deletableDone(); if (!done.length) return;
+  const skipped = ownTasks().filter(t => isDone(t) && isShared(t)).length;
+  const ok = await confirmDialog(`Hapus permanen ${done.length} tugas pribadi yang sudah selesai?${skipped ? ` ${skipped} tugas selesai yang sedang Anda bagikan TIDAK ikut dihapus.` : ''} Tindakan ini tidak dapat dibatalkan. Disarankan ekspor JSON terlebih dahulu.`, { title: 'Hapus tugas selesai', yes: `Hapus ${done.length} tugas` });
   if (!ok) return;
   busy(true);
   try {
     const ids = done.map(t => t.id); let n = 0;
     for (let i = 0; i < ids.length; i += 200) {
-      const { data, error } = await sb.from('tasks').delete().in('id', ids.slice(i, i + 200)).eq('user_id', user.id).select('id');
+      const { data, error } = await sb.from('tasks').delete().in('id', ids.slice(i, i + 200)).eq('user_id', user.id).eq('visibility', 'private').select('id');
       if (error) throw error; n += (data || []).length;
     }
     toast(`${n} tugas selesai dihapus`);
@@ -1504,8 +2086,19 @@ async function testConnection() {
     const { count, error: ce } = await sb.from('tasks').select('id', { count: 'exact', head: true });
     if (ce) { add(false, 'Gagal membaca tabel tasks: ' + dbErr(ce)); return; }
     add(true, `Membaca tabel tasks berhasil: ${count ?? 0} tugas terlihat oleh akun ini`);
-    const { data: other, error: oe } = await sb.from('tasks').select('id').neq('user_id', user.id).limit(1);
-    if (!oe) add(other.length ? false : true, other.length ? 'Terlihat tugas milik pengguna lain — RLS BELUM benar! Jalankan supabase-setup.sql.' : 'RLS: tidak ada tugas milik pengguna lain yang terlihat');
+    // M4: tugas milik orang lain BOLEH terlihat hanya jika Dibagikan & penerimanya akun ini
+    const { data: other, error: oe } = await sb.from('tasks').select('id,visibility').neq('user_id', user.id).limit(1000);
+    if (oe) add(false, 'Gagal memeriksa tugas pengguna lain: ' + dbErr(oe));
+    else {
+      const { data: mineAsg, error: ae } = await sb.from('task_assignees').select('task_id').eq('user_id', user.id);
+      const mySet = new Set((mineAsg || []).map(r => String(r.task_id)));
+      if (ae) add(false, 'Pemeriksaan penerima tugas gagal: ' + dbErr(ae) + '. Verifikasi RLS belum dapat dinyatakan aman.');
+      else {
+        const bad = other.filter(t => t.visibility !== 'shared' || !mySet.has(String(t.id)));
+        if (bad.length) add(false, `Terlihat ${bad.length} tugas pengguna lain yang BUKAN dibagikan kepada Anda — RLS bermasalah! Hentikan pemakaian & hubungi admin.`);
+        else add(true, other.length ? `RLS: ${other.length} tugas pengguna lain terlihat, semuanya memang dibagikan kepada Anda` : 'RLS: tidak ada tugas milik pengguna lain yang terlihat');
+      }
+    }
     const stamp = new Date().toISOString();
     const ins = await sb.from('tasks').insert({ title: '[Tes koneksi] boleh dihapus', user_id: user.id, status: ST.TODO, importance: 3, urgency: 3, impact: 3, recurrence: RECUR.NONE, due_date: todayStr(), updated_at: stamp }).select('id, created_at').single();
     if (ins.error) { add(false, 'Gagal MENAMBAH tugas: ' + dbErr(ins.error)); return; }
@@ -1533,6 +2126,16 @@ function bindEvents() {
       case 'new-date': return openTaskModal(null, { due_date: el.dataset.date });
       case 'edit': { const t = byId(id); if (t) openTaskModal(t); return; }
       case 'delete': return deleteTask(id);
+      case 'share-open': { const t = byId(id); if (!t) return; if (canShare(t)) return shareTask(id); openTaskModal(t); setTimeout(() => $('#collabBox')?.scrollIntoView({ behavior: 'smooth' }), 80); return; }
+      case 'share': return shareTask(id);
+      case 'scope': if (SCOPES[el.dataset.value]) { ui.scope = el.dataset.value; render(); } return;
+      case 'revoke': return revokeShare(id);
+      case 'decline': return declineTask(id);
+      case 'handover': return handoverTask(id);
+      case 'save-progress': return saveProgress(id);
+      case 'add-note': return addNote(id);
+      case 'add-link': return addTaskLink(id);
+      case 'delete-link': return deleteTaskLink(id,el.dataset.linkId);
       case 'delete-from-modal': { const tid = editingId; closeTaskModal(); const ok = await deleteTask(tid); if (ok === false && byId(tid)) openTaskModal(byId(tid)); return; }
       case 'toggle': return toggleDone(id);
       case 'start': return setStatus(id, ST.DOING);
@@ -1575,6 +2178,7 @@ function bindEvents() {
       const arr = all.filter(t => !q || `${t.title} ${t.description || ''} ${t.category || ''}`.toLowerCase().includes(q)).sort((a, b) => String(b.completed_at || '').localeCompare(String(a.completed_at || '')));
       $('#clistWrap').innerHTML = completedListHTML(arr, all.length); }
     if (['fImp', 'fUrg', 'fImpact', 'fDue', 'fTitle'].includes(e.target.id)) updatePreview();
+    if (e.target.id === 'fProg') $('#vProg').textContent = e.target.value + '%';
   });
   // Drag & drop (matrix + kanban)
   let dragId = null;
@@ -1591,9 +2195,9 @@ function bindEvents() {
   $('#taskModal').addEventListener('mousedown', e => { if (e.target.id === 'taskModal') closeTaskModal(); });
   ['fStatus', 'fRec', 'fImp', 'fUrg', 'fImpact', 'fDue'].forEach(id => $('#' + id).addEventListener('change', updatePreview));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (!$('#confirmModal').classList.contains('hidden')) $('#cfNo').click(); else if (!$('#taskModal').classList.contains('hidden')) closeTaskModal(); else closeSidebar(); }
+    if (e.key === 'Escape') { if (!$('#confirmModal').classList.contains('hidden')) $('#cfNo').click(); else if (!$('#actModal').classList.contains('hidden')) closeActModal(); else if (!$('#taskModal').classList.contains('hidden')) closeTaskModal(); else closeSidebar(); }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
-    if (!typing && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && user && !$('#appScreen').classList.contains('hidden') && $('#taskModal').classList.contains('hidden')) { e.preventDefault(); openTaskModal(); }
+    if (!typing && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && user && !$('#appScreen').classList.contains('hidden') && $('#taskModal').classList.contains('hidden') && $('#actModal').classList.contains('hidden')) { e.preventDefault(); openTaskModal(); }
   });
   // Sinkronisasi: muat ulang saat kembali ke tab / online / berkala
   document.addEventListener('visibilitychange', () => {
